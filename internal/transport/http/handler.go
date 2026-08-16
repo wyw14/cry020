@@ -169,7 +169,7 @@ func (h *Handler) CreateApplication(c *gin.Context) {
 		writeError(c, err)
 		return
 	}
-	applicationRecord, err := h.Applications.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateApplicationInput{EnterpriseID: c.Param("enterpriseID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	applicationRecord, err := h.Applications.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateApplicationInput{EnterpriseID: c.Param("enterpriseID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return
