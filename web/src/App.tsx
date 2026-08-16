@@ -1,0 +1,2 @@
+import {Card,Tag,Typography} from 'antd';
+export function App(){return <main style={{maxWidth:960,margin:'40px auto',fontFamily:'sans-serif'}}><Typography.Title>企业项目申报与审批管理系统</Typography.Title><Tag color="blue">Go 1.24 API</Tag><Card style={{marginTop:20}}><Typography.Paragraph>指南和动态表单、草稿、附件与模板快照、审核领取和状态流转、重提版本、日志和导出</Typography.Paragraph><Typography.Text>API: /api/v1 · Health: /healthz · Ready: /readyz</Typography.Text></Card></main>}
