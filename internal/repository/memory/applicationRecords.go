@@ -54,7 +54,7 @@ func (s *Store) ListApplications(ctx context.Context, enterpriseID string) ([]do
 	defer s.mu.RUnlock()
 	items := make([]domain.Application, 0, len(s.applicationRecords))
 	for _, applicationRecord := range s.applicationRecords {
-		if applicationRecord.EnterpriseID == enterpriseID {
+		if applicationRecord.EnterpriseID == enterpriseID && applicationRecord.DeletedAt == nil {
 			items = append(items, cloneApplication(applicationRecord))
 		}
 	}
