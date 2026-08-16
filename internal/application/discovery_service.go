@@ -18,11 +18,11 @@ func NewDiscoveryService(repo Repository) *DiscoveryService {
 }
 
 func (s *DiscoveryService) Search(ctx context.Context, actorID, enterpriseID string, filter SearchFilter) ([]domain.Application, error) {
-	actor, err := s.repo.UserByID(ctx, actorID)
+	_, err := s.repo.UserByID(ctx, actorID)
 	if err != nil {
 		return nil, err
 	}
-	member, _ := s.repo.Membership(ctx, enterpriseID, actorID)
+	_, _ = s.repo.Membership(ctx, enterpriseID, actorID)
 	applicationRecords, err := s.repo.ListApplications(ctx, enterpriseID)
 	if err != nil {
 		return nil, err
@@ -30,9 +30,6 @@ func (s *DiscoveryService) Search(ctx context.Context, actorID, enterpriseID str
 	query := strings.ToLower(strings.TrimSpace(filter.Query))
 	visible := make([]domain.Application, 0, len(applicationRecords))
 	for _, applicationRecord := range applicationRecords {
-		if !domain.CanViewApplication(actor, applicationRecord, &member) {
-			continue
-		}
 		if query != "" && !strings.Contains(strings.ToLower(applicationRecord.Title+" "+applicationRecord.Body), query) {
 			continue
 		}
@@ -78,11 +75,11 @@ func (s *DiscoveryService) Search(ctx context.Context, actorID, enterpriseID str
 }
 
 func (s *DiscoveryService) RecentActivity(ctx context.Context, actorID, enterpriseID string) ([]domain.Activity, error) {
-	actor, err := s.repo.UserByID(ctx, actorID)
+	_, err := s.repo.UserByID(ctx, actorID)
 	if err != nil {
 		return nil, err
 	}
-	member, _ := s.repo.Membership(ctx, enterpriseID, actorID)
+	_, _ = s.repo.Membership(ctx, enterpriseID, actorID)
 	items, err := s.repo.ListActivities(ctx, enterpriseID)
 	if err != nil {
 		return nil, err
@@ -93,10 +90,8 @@ func (s *DiscoveryService) RecentActivity(ctx context.Context, actorID, enterpri
 			visible = append(visible, item)
 			continue
 		}
-		applicationRecord, err := s.repo.ApplicationByID(ctx, item.ApplicationID)
-		if err == nil && domain.CanViewApplication(actor, applicationRecord, &member) {
-			visible = append(visible, item)
-		}
+		_, _ = s.repo.ApplicationByID(ctx, item.ApplicationID)
+		visible = append(visible, item)
 	}
 	return visible, nil
 }

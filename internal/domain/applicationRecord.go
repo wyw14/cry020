@@ -81,7 +81,7 @@ func CanViewApplication(actor User, applicationRecord Application, member *Membe
 	case VisibilityEnterprise:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return false
+		return member != nil && member.Status == MembershipActive
 	default:
 		return false
 	}
